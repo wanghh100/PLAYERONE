@@ -476,6 +476,25 @@ details.grp .form{margin-top:10px}
 .tabs{justify-content:center;gap:36px!important}
 .tabs .tab{font-size:17px;padding-left:22px;padding-right:22px}
 :root[data-style="space"] .tabs .tab{font-size:14px}
+/* ===== 风格:ocean(海洋护照:蓝色海面 + 浅色卡片 + 绿色强调) ===== */
+:root[data-style="ocean"]{--bg:#5aa9ee;--panel:#f7f8fb;--panel2:#e1edfb;--ink:#14233b;--muted:#56698a;--line:#d0e0f3;--hair:#e4edf8;--accent:#1fd67b;--accent-ink:#04301a;--good:#0b8f4d;--warn:#b86a00;--bad:#d63b3b;--s1:#3b82e6;--s2:#f5a524;--s3:#1fd67b;--s4:#f2d24b;--s5:#f27fa5;--s6:#19bfc4;--s7:#8e7cf0;--s8:#ef5f5f;--s-other:#8fa3bd;--navy:#1f4fa6;color-scheme:light}
+@media (prefers-color-scheme: dark){:root[data-style="ocean"]:not([data-theme="light"]){--bg:#0a2a55;--panel:#10386e;--panel2:#17467f;--ink:#eaf3ff;--muted:#9bb6d9;--line:#24508c;--hair:#1a4379;--accent:#25e08a;--accent-ink:#032d18;--good:#3fe0a0;--warn:#ffc24a;--bad:#ff7a8a;--s1:#6aa8ff;--s2:#ffb454;--s3:#3fe0a0;--s4:#ffe27a;--s5:#ff9fc0;--s6:#4fd6dc;--s7:#b2a4ff;--s8:#ff8a8a;--s-other:#8fa3bd;--navy:#8fc0ff;color-scheme:dark}}
+:root[data-style="ocean"][data-theme="dark"]{--bg:#0a2a55;--panel:#10386e;--panel2:#17467f;--ink:#eaf3ff;--muted:#9bb6d9;--line:#24508c;--hair:#1a4379;--accent:#25e08a;--accent-ink:#032d18;--good:#3fe0a0;--warn:#ffc24a;--bad:#ff7a8a;--s1:#6aa8ff;--s2:#ffb454;--s3:#3fe0a0;--s4:#ffe27a;--s5:#ff9fc0;--s6:#4fd6dc;--s7:#b2a4ff;--s8:#ff8a8a;--s-other:#8fa3bd;--navy:#8fc0ff;color-scheme:dark}
+:root[data-style="ocean"] body{background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);background-size:22px 22px;background-attachment:fixed}
+:root[data-style="ocean"] .panel{border:0;border-radius:18px;box-shadow:0 2px 10px rgba(10,50,110,.18)}
+:root[data-style="ocean"] .panel::before{display:none}
+:root[data-style="ocean"] .card h2{color:var(--navy);letter-spacing:.06em}
+:root[data-style="ocean"] .stat{background:var(--panel);border:0;border-radius:14px;box-shadow:0 2px 8px rgba(10,50,110,.14)}
+:root[data-style="ocean"] .tabs{background:var(--panel);border:0;border-radius:16px;padding:4px;gap:3px;box-shadow:0 2px 10px rgba(10,50,110,.18)}
+:root[data-style="ocean"] .tab{border:0;border-radius:12px}
+:root[data-style="ocean"] .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+:root[data-style="ocean"] .btn{border:0;border-radius:999px;font-weight:700}
+:root[data-style="ocean"] .btn.ghost{background:var(--panel2);color:var(--navy)}
+:root[data-style="ocean"] .btn.ghost[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+:root[data-style="ocean"] input,:root[data-style="ocean"] select,:root[data-style="ocean"] textarea{border:1px solid var(--line);border-radius:12px;background:var(--bg-in,#fff)}
+:root[data-style="ocean"][data-theme="dark"] input,:root[data-style="ocean"][data-theme="dark"] select,:root[data-style="ocean"][data-theme="dark"] textarea{background:var(--panel2)}
+:root[data-style="ocean"] .mbox{border:0;border-radius:20px}
+:root[data-style="ocean"] .notice{background:var(--panel);border-style:solid;border-color:transparent;border-radius:14px}
 .who p.bio,:root[data-style] .who p.bio{font-size:12px!important}
 .who p.bio{margin-top:8px!important}
 :root[data-style="minimal"] .who p.bio{margin-top:0!important}
@@ -842,7 +861,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
         <label for="t-amt">金额<input id="t-amt" type="number" inputmode="decimal" min="0" step="any" required></label>
         <label for="t-date">日期<input id="t-date" type="date"></label>
         <label for="t-cat">类别<select id="t-cat"><option>住房</option><option>餐饮</option><option>交通</option><option>订阅</option><option>学习</option><option>投资</option><option>其他</option></select></label>
-        <label for="t-ch">渠道<select id="t-ch"><option value="">未选</option><option>线上预订(购买)</option><option>线下扫码(现金)</option><option>公司</option><option>加密</option><option>股市-A</option><option>股市-港美</option></select></label>
+        <label for="t-ch">渠道<select id="t-ch"><option value="">未选</option><option>公司</option><option>加密</option><option>股市-A</option><option>股市-港美</option></select></label>
         <label for="t-ref" id="t-refw" class="wide" hidden>对应哪一笔(可不选)<select id="t-ref"></select></label>
         <label for="t-proj">项目标签(可选)<input id="t-proj" list="projList" maxlength="30" placeholder="例如:装修" autocomplete="off"><datalist id="projList"></datalist></label>
         <label for="t-note" class="wide">备注<input id="t-note" maxlength="100" placeholder="可不填"></label>
@@ -914,7 +933,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
         <h3>外观</h3>
         <div class="form">
           <label for="th-lang">语言 / Language<select id="th-lang"><option value="zh">中文</option><option value="en">English</option></select></label>
-          <label for="th-style">风格<select id="th-style"><option value="game">游戏</option><option value="minimal">极简</option><option value="cartoon">卡通</option><option value="tech">酒吧</option><option value="space">太空</option></select></label>
+          <label for="th-style">风格<select id="th-style"><option value="game">游戏</option><option value="minimal">极简</option><option value="cartoon">卡通</option><option value="tech">酒吧</option><option value="space">太空</option><option value="ocean">海洋</option></select></label>
           <label for="th-mode">明暗<select id="th-mode"><option value="auto">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
           <label for="th-accent">主色<select id="th-accent"><option value="orange">跟随风格(默认)</option><option value="blue">海洋蓝</option><option value="green">森林绿</option><option value="purple">紫罗兰</option><option value="rose">玫瑰红</option><option value="slate">石墨灰</option></select></label>
           <label for="th-round">边角(仅游戏风)<select id="th-round"><option value="0">方正(默认)</option><option value="1">圆润</option></select></label>
@@ -1029,7 +1048,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
       <label>金额<input id="tx-amt" type="number" inputmode="decimal" min="0" step="any"></label>
       <label>日期<input id="tx-date" type="date"></label>
       <label>类别<select id="tx-cat"><option>住房</option><option>餐饮</option><option>交通</option><option>订阅</option><option>学习</option><option>投资</option><option>其他</option></select></label>
-      <label style="grid-column:1/-1">渠道<select id="tx-ch"><option value="">未选</option><option>线上预订(购买)</option><option>线下扫码(现金)</option><option>公司</option><option>加密</option><option>股市-A</option><option>股市-港美</option></select></label>
+      <label style="grid-column:1/-1">渠道<select id="tx-ch"><option value="">未选</option><option>公司</option><option>加密</option><option>股市-A</option><option>股市-港美</option></select></label>
       <label id="tx-refw" style="grid-column:1/-1" hidden>对应哪一笔(可不选)<select id="tx-ref"></select></label>
       <label style="grid-column:1/-1">项目标签(可选)<input id="tx-proj" list="projList" maxlength="30" placeholder="例如:装修" autocomplete="off"></label>
       <label style="grid-column:1/-1">备注<input id="tx-note" maxlength="100" placeholder="可不填"></label>
@@ -1221,7 +1240,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     r.tx.forEach(function(t){if(t&&'proj' in t&&(typeof t.proj!=='string'||!t.proj.trim()))delete t.proj;else if(t&&t.proj)t.proj=t.proj.trim().slice(0,30)});
     (function(){var ids={};r.tx.forEach(function(t){if(t&&t.id)ids[t.id]=1});r.tx.forEach(function(t){if(t&&'ref' in t&&(typeof t.ref!=='string'||!ids[t.ref]||t.ref===t.id))delete t.ref})})();
     r.tx=r.tx.filter(function(t){return !(t&&(t.cat==='住房'||t.cat==='订阅'||t.cat==='学习'||t.kind==='mskip'||t.kind==='skip'))});
-    if(Array.isArray(r.tx))r.tx.forEach(function(t){if(t&&(t.ch==='盛拓传媒'||t.ch==='中国海油'||t.ch==='工作'))t.ch='公司'});
+    if(Array.isArray(r.tx))r.tx.forEach(function(t){if(t&&(t.ch==='盛拓传媒'||t.ch==='中国海油'||t.ch==='工作'))t.ch='公司';if(t&&(t.ch==='线上预订(购买)'||t.ch==='线下扫码(现金)'))t.ch=''});
     if(Array.isArray(r.tx)){var MIG={'数码':'数码电器','服务订阅':'生活服务','学习':'学习培训','工作':'工资'};r.tx.forEach(function(t){if(t&&t.kind!=='biz'&&t.kind!=='inv'&&t.kind!=='skip'&&t.kind!=='soc'&&t.kind!=='med'&&t.kind!=='pen'&&MIG[t.cat])t.cat=MIG[t.cat]})}
     r.avList=(Array.isArray(o.avList)?o.avList:[]).filter(function(x,i,a){return typeof x==='string'&&/^data:image\//.test(x)&&a.indexOf(x)===i});
     if(r.avatar&&r.avList.indexOf(r.avatar)<0)r.avList.unshift(r.avatar);
@@ -1373,10 +1392,10 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
   var LEGCAT={'锻炼':'健身','娱乐':'吃玩','运动':'健身','通勤':'事务','学习':'输入','?':'未分类','？':'未分类','其他':'未分类','其它':'未分类'};
   var TIME_COL={'工作':'--s2','健身':'--s6','吃玩':'--t-play','输入':'--t-in','输出':'--t-out','事务':'--t-aff','社交':'--t-soc','睡眠':'--t-slp'};
   function tcat(c){c=LEGCAT[c]||c;return TIME_COL[c]?c:'未分类'}
-  var CHANNELS=["线上预订(购买)", "线下扫码(现金)", "公司", "加密", "股市-A", "股市-港美"];
+  var CHANNELS=["公司", "加密", "股市-A", "股市-港美"];
   var GOLD_COL={'餐饮':'--s4','交通':'--s1','住房居家':'--s3','娱乐休闲':'--s5','日用个护':'--c9','服饰装扮':'--c10','数码电器':'--s7','零食':'--c11','学习培训':'--c12','送人':'--s8','生活服务':'--c13','工资':'--s2','副业':'--c21','宠物':'--c14','家庭':'--c15','医疗健康':'--c17','工具百货':'--c18','学习':'--c12','住房':'--s3','订阅':'--s6','投资':'--c16','医疗保险':'--c19','养老保险':'--c20','其他':'--s-other'};
   var STD_CATS=['住房','餐饮','交通','订阅','学习','投资','其他'], MAIN_CATS=['餐饮','交通','住房居家','娱乐休闲','日用个护','服饰装扮','数码电器','零食','学习培训','送人','生活服务','工资','副业','宠物','家庭','医疗健康','工具百货','投资','医疗保险','养老保险'], SOC_CATS=['医疗保险','养老保险'];
-  function setChs(sel,bk,keep){var l=bk==='main'?CHANNELS.slice():(bk==='biz'?CHANNELS.slice(2,3):(bk==='inv'?[CHANNELS[0],CHANNELS[1],CHANNELS[3],CHANNELS[4],CHANNELS[5]]:CHANNELS.slice())),v=keep!=null?keep:sel.value;if(keep&&l.indexOf(keep)<0)l.push(keep);sel.textContent='';var o0=document.createElement('option');o0.value='';o0.textContent='未选';sel.appendChild(o0);l.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o)});sel.value=l.indexOf(v)>=0?v:''}
+  function setChs(sel,bk,keep){var l=bk==='main'?CHANNELS.slice():(bk==='biz'?CHANNELS.slice(0,1):(bk==='inv'?CHANNELS.slice(1):CHANNELS.slice())),v=keep!=null?keep:sel.value;if(keep&&l.indexOf(keep)<0)l.push(keep);sel.textContent='';var o0=document.createElement('option');o0.value='';o0.textContent='未选';sel.appendChild(o0);l.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o)});sel.value=l.indexOf(v)>=0?v:''}
   function setCats(sel,bk,keep){var l=(bk==='soc'?SOC_CATS:(bk==='main'?MAIN_CATS:STD_CATS)).slice(),v=keep!=null?keep:sel.value;if(keep!=null&&v&&l.indexOf(v)<0)l.push(v);sel.textContent='';l.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o)});sel.value=l.indexOf(v)>=0?v:l[0]}
   var SVGNS='http://www.w3.org/2000/svg';
   function sv(tag,attrs,kids){var e=document.createElementNS(SVGNS,tag),k;for(k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
@@ -2996,7 +3015,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     var t=S.theme||{}, r=document.documentElement;
     if(t.mode==='light'||t.mode==='dark')r.setAttribute('data-theme',t.mode);else r.removeAttribute('data-theme');
     if(t.accent&&t.accent!=='orange')r.setAttribute('data-accent',t.accent);else r.removeAttribute('data-accent');
-    if(t.style==='minimal'||t.style==='cartoon'||t.style==='tech'||t.style==='space')r.setAttribute('data-style',t.style);else r.removeAttribute('data-style');
+    if(t.style==='minimal'||t.style==='cartoon'||t.style==='tech'||t.style==='space'||t.style==='ocean')r.setAttribute('data-style',t.style);else r.removeAttribute('data-style');
     var sp=t.style==='space',ac=$('th-accent'),md=$('th-mode');
     if(ac){
       if(!window._acOpts)window._acOpts=ac.innerHTML;
@@ -3630,7 +3649,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     if(!x)return '';
     for(i=0;i<CHANNELS.length;i++){var c=CHANNELS[i].replace(/[()（）\s]/g,'').toLowerCase();if(c===x)return CHANNELS[i]}
     for(i=0;i<CHANNELS.length;i++){var c2=CHANNELS[i].replace(/[()（）\s]/g,'').toLowerCase();if(c2.indexOf(x)>=0||x.indexOf(c2)>=0)return CHANNELS[i]}
-    var al=[['线上','线上预订(购买)'],['预订','线上预订(购买)'],['购买','线上预订(购买)'],['扫码','线下扫码(现金)'],['现金','线下扫码(现金)'],['线下','线下扫码(现金)'],['盛拓','公司'],['海油','公司'],['cnooc','公司'],['公司','公司'],['币','加密'],['crypto','加密'],['港','股市-港美'],['美股','股市-港美'],['a股','股市-A'],['股','股市-A']];
+    var al=[['盛拓','公司'],['海油','公司'],['cnooc','公司'],['公司','公司'],['币','加密'],['crypto','加密'],['港','股市-港美'],['美股','股市-港美'],['a股','股市-A'],['股','股市-A']];
     for(i=0;i<al.length;i++){if(x.indexOf(al[i][0])>=0)return al[i][1]}
     return '';
   }
@@ -4292,7 +4311,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     e.preventDefault();
   });
   /* ===== 手动检查更新(设置里,货币符号旁边) ===== */
-  var BUILD='1796208906';
+  var BUILD='1796214696';
   $('s-upd').addEventListener('click',function(){
     var btn=this;
     if(BUILD.charAt(0)==='_'||!/^https?:$/.test(location.protocol)){toast('这是预览版,没有版本检测');return}
@@ -4494,6 +4513,9 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 })();
 /* wheihei */
 </script>
+
+
+
 
 
 
