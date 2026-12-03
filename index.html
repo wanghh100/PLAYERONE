@@ -2665,7 +2665,9 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     var box=$('slots');box.textContent='';itSortUi();
     $('itemSum').textContent=S.items.length+' 件';var tb=$('tab-items');if(tb)tb.textContent=(S.lang==='en'?'Bag':'背包')+'('+S.items.length+')';
     if(!S.items.length){box.appendChild(h('div',{class:'empty',text:'背包是空的。在上面添加你的第一件物品。'}));return}
-    sortedItems().forEach(function(it){
+    var allIt=sortedItems(), recIt={}, moreIt=null, nMoreIt=0;
+    allIt.map(function(x,k){return {x:x,k:k}}).sort(function(a,b){var da=a.x.date||'',db=b.x.date||'';if(da===db)return a.k-b.k;if(!da)return 1;if(!db)return -1;return da<db?1:-1}).slice(0,20).forEach(function(o){recIt[o.x.id]=1});
+    allIt.forEach(function(it){
       var inf=itemInfo(it), open=!!openItem[it.id];
       if(!open){
         var th=h('span',{class:'th'+(it.img?' has':'')});
@@ -2678,7 +2680,8 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
         }
         var tl=h('button',{class:'tile'+(inf.broken?' brk':''),type:'button','aria-expanded':'false',title:it.name+' · '+it.status+(inf.dur!=null?' · '+inf.tier+' · 耐久 '+Math.round(inf.dur)+'%':'')+'(点击展开)',onclick:function(){openItem[it.id]=true;renderItems()}},[th,h('span',{class:'tn',text:it.name})]);
         durFill(tl,inf);
-        box.appendChild(tl);
+        if(recIt[it.id])box.appendChild(tl);
+        else{if(!moreIt)moreIt=h('div',{class:'slots compact'});moreIt.appendChild(tl);nMoreIt++}
         return;
       }
       var thumb=h('button',{class:'thumb'+(it.img?' has':''),type:'button',title:'点击更换头像','aria-label':'更换头像:'+it.name,onclick:function(){
@@ -2727,9 +2730,17 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
         kids.push(h('div',{class:'more'},more));
       }
       var sl=h('div',{class:'slot it open'+(inf.broken?' brk':'')},kids);
-      box.appendChild(sl);
+      if(recIt[it.id])box.appendChild(sl);
+      else{if(!moreIt)moreIt=h('div',{class:'slots compact'});moreIt.appendChild(sl);nMoreIt++}
     });
+    if(moreIt){
+      var dm=h('details',{class:'tbl',style:'grid-column:1/-1'},[h('summary',{text:'更多物品('+nMoreIt+')'}),moreIt]);
+      if(itMoreOpen)dm.open=true;
+      dm.addEventListener('toggle',function(){itMoreOpen=dm.open});
+      box.appendChild(dm);
+    }
   }
+  var itMoreOpen=false;
 
   function refreshSkillList(){
     var dl=$('skillList');dl.textContent='';
@@ -2895,7 +2906,8 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     var list=Object.keys(P).map(function(k){return P[k]}).sort(function(a,b){return a.d1<b.d1?1:-1});
     if(!list.length){box.appendChild(h('div',{class:'empty',text:'还没有带项目标签的记录(跟随上面选的账本)。记账时填“项目标签”就会出现在这里。'}));return}
     $('pjCount').textContent='共 '+list.length+' 个项目';
-    list.forEach(function(o){
+    var pjMore=null;
+    list.forEach(function(o,oi){
       var cs=Object.keys(o.cats).sort(function(a,b){return o.cats[b]-o.cats[a]});
       var rows=o.rows.slice().sort(function(a,b){return a.date<b.date?1:-1});
       var det=h('details',{class:'tbl'},[
@@ -2907,8 +2919,10 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
           h('td',{class:'num',text:t.date}),
           h('td',{},[document.createTextNode(t.cat||''),h('div',{class:'muted',style:'font-size:11px',text:[txLab(t),t.note].filter(Boolean).join(' · ')})]),
           h('td',{class:'num amt '+t.type,style:'text-align:right;white-space:nowrap',text:(t.type==='in'?'+':'-')+money(t.amt)})])}))])])]);
-      box.appendChild(det)});
+      if(oi<3)box.appendChild(det);
+      else{if(!pjMore){pjMore=h('details',{class:'tbl',id:'pjMore'},[h('summary',{text:'更多项目('+(list.length-3)+')'})]);pjMore.open=pjMoreOpen;pjMore.addEventListener('toggle',function(){pjMoreOpen=pjMore.open});box.appendChild(pjMore)}pjMore.appendChild(det)}});
   }
+  var pjMoreOpen=false;
   function renderDTable(){
     var q=($('dt-q').value||'').trim().toLowerCase(), tb=$('dtable');tb.textContent='';
     var cf=Object.keys(cdis).length>0;
@@ -2976,10 +2990,13 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     if(!list.length)box.appendChild(h('div',{class:'empty',text:'还没有任务。接一个任务试试。'}));
     var seenD=[];
     list.forEach(function(q){if(!q.done&&q.due&&seenD.indexOf(q.due)<0&&seenD.length<3)seenD.push(q.due)});
-    var farBox=null, nFar=0;
+    var farBox=null, nFar=0, doneBox=null, nDone=0;
     list.forEach(function(q){
-      var isFar=!(!q.done&&q.due&&seenD.indexOf(q.due)>=0), tgt=box;
-      if(isFar){
+      var isFar=!q.done&&!(q.due&&seenD.indexOf(q.due)>=0), tgt=box;
+      if(q.done){
+        if(!doneBox){doneBox=h('div',{class:'list'});}
+        tgt=doneBox;nDone++;
+      }else if(isFar){
         if(!farBox){farBox=h('div',{class:'list'});}
         tgt=farBox;nFar++;
       }
@@ -3008,8 +3025,14 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
       det.addEventListener('toggle',function(){qFarOpen=det.open});
       box.appendChild(det);
     }
+    if(doneBox){
+      var dd=h('details',{id:'qDone',class:'tbl'},[h('summary',{text:'已完成('+nDone+')'}),doneBox]);
+      if(qDoneOpen)dd.open=true;
+      dd.addEventListener('toggle',function(){qDoneOpen=dd.open});
+      box.appendChild(dd);
+    }
   }
-  var qFarOpen=false;
+  var qFarOpen=false,qDoneOpen=false;
 
   function applyTheme(){
     var t=S.theme||{}, r=document.documentElement;
@@ -4311,7 +4334,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     e.preventDefault();
   });
   /* ===== 手动检查更新(设置里,货币符号旁边) ===== */
-  var BUILD='1796214696';
+  var BUILD='1796268644';
   $('s-upd').addEventListener('click',function(){
     var btn=this;
     if(BUILD.charAt(0)==='_'||!/^https?:$/.test(location.protocol)){toast('这是预览版,没有版本检测');return}
@@ -4513,6 +4536,9 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 })();
 /* wheihei */
 </script>
+
+
+
 
 
 
