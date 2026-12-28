@@ -2552,7 +2552,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     var capAll=0,nEff=0;range.forEach(function(d){if(!firstD||d>=firstD){capAll+=capOf(d);nEff++}});
     if(n>1)dayStrip($('tstrip'),cats,total,nEff||n,Math.max(0,capAll-total));else dayStrip($('tstrip'),dcats,dtot,1,(!firstD||tday>=firstD)?capOf(tday)-dtot:0);
     var wn=Math.max(7,n), wd=[], byCat={}, tot={};
-    var sb=tday>=today?addDays(base,-1):base;
+    var sb=base;
     for(i=wn-1;i>=0;i--)wd.push(iso(addDays(sb,-i)));
     if(firstD){var fi=0;while(fi<wd.length-2&&wd[fi]<firstD)fi++;if(fi>0)wd=wd.slice(fi)}
     S.time.forEach(function(t){
@@ -4334,7 +4334,7 @@ img,svg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
     e.preventDefault();
   });
   /* ===== 手动检查更新(设置里,货币符号旁边) ===== */
-  var BUILD='1796268644';
+  var BUILD='1798459366';
   $('s-upd').addEventListener('click',function(){
     var btn=this;
     if(BUILD.charAt(0)==='_'||!/^https?:$/.test(location.protocol)){toast('这是预览版,没有版本检测');return}
